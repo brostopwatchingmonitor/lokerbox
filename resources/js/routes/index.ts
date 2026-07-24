@@ -378,3 +378,84 @@ dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 })
 
 dashboard.form = dashboardForm
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+export const iotSimulator = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: iotSimulator.url(options),
+    method: 'get',
+})
+
+iotSimulator.definition = {
+    methods: ["get","head"],
+    url: '/iot-simulator',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+iotSimulator.url = (options?: RouteQueryOptions) => {
+    return iotSimulator.definition.url + queryParams(options)
+}
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+iotSimulator.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: iotSimulator.url(options),
+    method: 'get',
+})
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+iotSimulator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: iotSimulator.url(options),
+    method: 'head',
+})
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+const iotSimulatorForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: iotSimulator.url(options),
+    method: 'get',
+})
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+iotSimulatorForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: iotSimulator.url(options),
+    method: 'get',
+})
+
+/**
+* @see \Inertia\Controller::__invoke
+* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @route '/iot-simulator'
+*/
+iotSimulatorForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: iotSimulator.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+iotSimulator.form = iotSimulatorForm

@@ -21,5 +21,10 @@ Route::post('/api/webhook', [LockerRentalController::class, 'handleNotification'
 
 // Endpoint Tap Kartu RFID Fisik dari Arduino (Publik & CSRF dikecualikan di bootstrap/app.php)
 Route::post('/api/arduino/tap-card', [LockerRentalController::class, 'tapCard'])->name('locker.arduino-tap');
+Route::get('/api/arduino/active-sessions', [LockerRentalController::class, 'getActiveSessions'])->name('locker.arduino-active-sessions');
+
+// IoT Simulator Page
+Route::inertia('iot-simulator', 'iot-simulator')->name('iot-simulator');
 
 require __DIR__.'/settings.php';
+

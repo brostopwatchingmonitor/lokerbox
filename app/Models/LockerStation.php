@@ -29,7 +29,6 @@ class LockerStation extends Model
     ];
 
     protected $casts = [
-        'location_geom' => 'array',
         'last_heartbeat' => 'datetime',
     ];
 

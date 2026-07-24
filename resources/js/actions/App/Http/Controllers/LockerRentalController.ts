@@ -212,7 +212,7 @@ registerCard.form = registerCardForm
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 export const getHistory = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -227,7 +227,7 @@ getHistory.definition = {
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 getHistory.url = (options?: RouteQueryOptions) => {
@@ -236,7 +236,7 @@ getHistory.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 getHistory.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -246,7 +246,7 @@ getHistory.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 getHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -256,7 +256,7 @@ getHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 const getHistoryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -266,7 +266,7 @@ const getHistoryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 getHistoryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -276,7 +276,7 @@ getHistoryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::getHistory
-* @see app/Http/Controllers/LockerRentalController.php:132
+* @see app/Http/Controllers/LockerRentalController.php:184
 * @route '/api/rentals/history'
 */
 getHistoryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -293,7 +293,7 @@ getHistory.form = getHistoryForm
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::reopenLocker
-* @see app/Http/Controllers/LockerRentalController.php:149
+* @see app/Http/Controllers/LockerRentalController.php:201
 * @route '/api/rentals/reopen'
 */
 export const reopenLocker = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -308,7 +308,7 @@ reopenLocker.definition = {
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::reopenLocker
-* @see app/Http/Controllers/LockerRentalController.php:149
+* @see app/Http/Controllers/LockerRentalController.php:201
 * @route '/api/rentals/reopen'
 */
 reopenLocker.url = (options?: RouteQueryOptions) => {
@@ -317,7 +317,7 @@ reopenLocker.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::reopenLocker
-* @see app/Http/Controllers/LockerRentalController.php:149
+* @see app/Http/Controllers/LockerRentalController.php:201
 * @route '/api/rentals/reopen'
 */
 reopenLocker.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -327,7 +327,7 @@ reopenLocker.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::reopenLocker
-* @see app/Http/Controllers/LockerRentalController.php:149
+* @see app/Http/Controllers/LockerRentalController.php:201
 * @route '/api/rentals/reopen'
 */
 const reopenLockerForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -337,7 +337,7 @@ const reopenLockerForm = (options?: RouteQueryOptions): RouteFormDefinition<'pos
 
 /**
 * @see \App\Http\Controllers\LockerRentalController::reopenLocker
-* @see app/Http/Controllers/LockerRentalController.php:149
+* @see app/Http/Controllers/LockerRentalController.php:201
 * @route '/api/rentals/reopen'
 */
 reopenLockerForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -459,6 +459,87 @@ tapCardForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =>
 
 tapCard.form = tapCardForm
 
-const LockerRentalController = { createOrder, getPickupCode, registerCard, getHistory, reopenLocker, handleNotification, tapCard }
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+export const getActiveSessions = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: getActiveSessions.url(options),
+    method: 'get',
+})
+
+getActiveSessions.definition = {
+    methods: ["get","head"],
+    url: '/api/arduino/active-sessions',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+getActiveSessions.url = (options?: RouteQueryOptions) => {
+    return getActiveSessions.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+getActiveSessions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: getActiveSessions.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+getActiveSessions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: getActiveSessions.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+const getActiveSessionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: getActiveSessions.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+getActiveSessionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: getActiveSessions.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\LockerRentalController::getActiveSessions
+* @see app/Http/Controllers/LockerRentalController.php:132
+* @route '/api/arduino/active-sessions'
+*/
+getActiveSessionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: getActiveSessions.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+getActiveSessions.form = getActiveSessionsForm
+
+const LockerRentalController = { createOrder, getPickupCode, registerCard, getHistory, reopenLocker, handleNotification, tapCard, getActiveSessions }
 
 export default LockerRentalController

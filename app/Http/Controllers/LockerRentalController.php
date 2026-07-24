@@ -127,6 +127,58 @@ class LockerRentalController extends Controller
     }
 
     /**
+     * Get active and pending sessions for the IoT simulator (Public/Developer helper).
+     */
+    public function getActiveSessions(): JsonResponse
+    {
+        $transactions = \App\Models\Transaction::whereIn('status', ['PENDING', 'ACTIVE'])
+            ->get();
+
+        $formatted = [];
+        foreach ($transactions as $tx) {
+            $stationId = isset($tx->box_reference['station_id']) ? (string)$tx->box_reference['station_id'] : '';
+            $stationName = 'Station';
+            $lockerId = 'Locker';
+            $boxNumber = 1;
+
+            if ($stationId) {
+                $stationModel = \App\Models\LockerStation::find($stationId);
+                if ($stationModel) {
+                    $stationName = $stationModel->location_name;
+                    if (isset($tx->box_reference['box_id'])) {
+                        foreach ($stationModel->boxes as $box) {
+                            if ((string)$box->box_id === (string)$tx->box_reference['box_id']) {
+                                $lockerId = 'Locker ' . ($box->size_type === 'LARGE' ? 'Large' : 'Small') . ' #' . $box->box_number;
+                                $boxNumber = $box->box_number;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            $paymentRef = $tx->payments()->first()?->gateway_ref ?? (string)$tx->_id;
+
+            $formatted[] = [
+                'id' => (string)$tx->_id,
+                'order_id' => $paymentRef,
+                'locker_id' => $lockerId,
+                'box_number' => $boxNumber,
+                'station_id' => $stationId,
+                'station_name' => $stationName,
+                'status' => $tx->status,
+                'card_uid' => $tx->card_uid ?? null,
+            ];
+        }
+
+        return response()->json([
+            'success' => true,
+            'sessions' => $formatted
+        ]);
+    }
+
+
+    /**
      * Retrieve borrowing history, statistics, and active rental status.
      */
     public function getHistory(Request $request): JsonResponse
